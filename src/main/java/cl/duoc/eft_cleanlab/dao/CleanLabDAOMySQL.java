@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class CleanLabDAOMySQL {
+public class CleanLabDAOMySQL implements CleanLabDAO{
 
     @Override
     public List<Cliente> listarClientes() throws PersistenciaException {
@@ -190,8 +190,75 @@ public class CleanLabDAOMySQL {
         }
     }
 
+    @Override
+    public void actualizarOrden(OrdenLavado orden) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection()) {
+            int filas = 0;
+            if (orden instanceof LavadoPorKilo) {
+                LavadoPorKilo kilo = (LavadoPorKilo) orden;
+                String sql = "UPDATE orden SET entrega=?, tela=?, estado=?, peso_kg=?, suavizante=? WHERE codigo=?";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getEntrega());
+                ps.setString(2, orden.getTela());
+                ps.setString(3, orden.getEstado());
+                ps.setInt(4, kilo.getPesoKg());
+                ps.setBoolean(5, kilo.isSuavizante());
+                ps.setString(6, orden.getCodigo());
+                filas = ps.executeUpdate();
+            } else if (orden instanceof Tintoreria) {
+                Tintoreria seco = (Tintoreria) orden;
+                String sql = "UPDATE orden SET entrega=?, tela=?, estado=?, prendas=?, tipo_prenda=? WHERE codigo=?";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getEntrega());
+                ps.setString(2, orden.getTela());
+                ps.setString(3, orden.getEstado());
+                ps.setInt(4, seco.getPrendas());
+                ps.setString(5, seco.getTipoPrenda());
+                ps.setString(6, orden.getCodigo());
+                filas = ps.executeUpdate();
+            } else if (orden instanceof RopaDeCama) {
+                RopaDeCama cama = (RopaDeCama) orden;
+                String sql = "UPDATE orden SET entrega=?, tela=?, estado=?, piezas=?, tamano=? WHERE codigo=?";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getEntrega());
+                ps.setString(2, orden.getTela());
+                ps.setString(3, orden.getEstado());
+                ps.setInt(4, cama.getPiezas());
+                ps.setString(5, cama.getTamano());
+                ps.setString(6, orden.getCodigo());
+                filas = ps.executeUpdate();
+            }
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró la orden a actualizar");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al actualizar la orden en la base de datos", e);
+        }
+    }
 
+    @Override
+    public void eliminarOrden(String codigo) throws PersistenciaException {
+        String sql = "DELETE FROM orden WHERE codigo=?";
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se encontró la orden a eliminar");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al eliminar la orden de la base de datos", e);
+        }
+    }
 
+    private Cliente buscarClientePorRut(List<Cliente> listaClientes, String rut) {
+        for (Cliente cliente : listaClientes) {
+            if (cliente.getRut().equals(rut)) {
+                return cliente;
+            }
+        }
+        return null;
+    }
 
 
 
