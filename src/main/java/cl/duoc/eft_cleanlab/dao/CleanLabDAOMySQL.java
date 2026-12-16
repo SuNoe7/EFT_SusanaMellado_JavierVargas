@@ -1,5 +1,20 @@
 package cl.duoc.eft_cleanlab.dao;
 
+import cl.duoc.eft_cleanlab.database.ConexionBD;
+import cl.duoc.eft_cleanlab.model.Cliente;
+import cl.duoc.eft_cleanlab.model.LavadoPorKilo;
+import cl.duoc.eft_cleanlab.model.OrdenLavado;
+import cl.duoc.eft_cleanlab.model.RopaDeCama;
+import cl.duoc.eft_cleanlab.model.Tintoreria;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class CleanLabDAOMySQL {
 
     @Override
@@ -125,6 +140,57 @@ public class CleanLabDAOMySQL {
         }
         return listaOrdenes;
     }
+
+    @Override
+    public void insertarOrden(OrdenLavado orden) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection()) {
+            int filas = 0;
+            if (orden instanceof LavadoPorKilo) {
+                LavadoPorKilo kilo = (LavadoPorKilo) orden;
+                String sql = "INSERT INTO orden(codigo, rut_cliente, entrega, tela, estado, peso_kg, suavizante, id_tipo) VALUES (?,?,?,?,?,?,?,1)";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getCodigo());
+                ps.setString(2, orden.getCliente().getRut());
+                ps.setString(3, orden.getEntrega());
+                ps.setString(4, orden.getTela());
+                ps.setString(5, orden.getEstado());
+                ps.setInt(6, kilo.getPesoKg());
+                ps.setBoolean(7, kilo.isSuavizante());
+                filas = ps.executeUpdate();
+            } else if (orden instanceof Tintoreria) {
+                Tintoreria seco = (Tintoreria) orden;
+                String sql = "INSERT INTO orden(codigo, rut_cliente, entrega, tela, estado, prendas, tipo_prenda, id_tipo) VALUES (?,?,?,?,?,?,?,2)";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getCodigo());
+                ps.setString(2, orden.getCliente().getRut());
+                ps.setString(3, orden.getEntrega());
+                ps.setString(4, orden.getTela());
+                ps.setString(5, orden.getEstado());
+                ps.setInt(6, seco.getPrendas());
+                ps.setString(7, seco.getTipoPrenda());
+                filas = ps.executeUpdate();
+            } else if (orden instanceof RopaDeCama) {
+                RopaDeCama cama = (RopaDeCama) orden;
+                String sql = "INSERT INTO orden(codigo, rut_cliente, entrega, tela, estado, piezas, tamano, id_tipo) VALUES (?,?,?,?,?,?,?,3)";
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, orden.getCodigo());
+                ps.setString(2, orden.getCliente().getRut());
+                ps.setString(3, orden.getEntrega());
+                ps.setString(4, orden.getTela());
+                ps.setString(5, orden.getEstado());
+                ps.setInt(6, cama.getPiezas());
+                ps.setString(7, cama.getTamano());
+                filas = ps.executeUpdate();
+            }
+            if (filas == 0) {
+                throw new PersistenciaException("No se pudo insertar la orden");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al insertar la orden en la base de datos", e);
+        }
+    }
+
+
 
 
 
