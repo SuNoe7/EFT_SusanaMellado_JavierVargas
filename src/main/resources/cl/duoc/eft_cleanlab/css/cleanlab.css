@@ -1,0 +1,262 @@
+/* =========================================================================
+   CleanLab · Lavandería y Tintorería
+   Tinta (mezclilla) · Agua · Lino · Lavanda
+   ========================================================================= */
+
+.root {
+    -cl-tinta: #14324a;
+    -cl-agua: #0f6e7c;
+    -cl-agua-oscura: #0a5560;
+    -cl-espuma: #e2f2f2;
+    -cl-lino: #edf2f4;
+    -cl-blanco: #ffffff;
+    -cl-borde: #d3dfe4;
+    -cl-borde-campo: #8399a6;
+    -cl-texto: #1c2b36;
+    -cl-texto-suave: #52656f;
+    -cl-lavanda: #574f9e;
+    -cl-lavanda-oscura: #454080;
+    -cl-peligro: #a32f3d;
+    -cl-peligro-suave: #fbeaec;
+
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13.5px;
+    -fx-background-color: -cl-lino;
+    -fx-accent: -cl-agua;
+    -fx-focus-color: -cl-agua;
+    -fx-faint-focus-color: transparent;
+}
+
+.label { -fx-text-fill: -cl-texto; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    -fx-background-color: -cl-tinta;
+    -fx-padding: 9px 22px;
+    -fx-border-color: transparent transparent #4fb3bd transparent;
+    -fx-border-width: 0 0 3px 0;
+}
+.titulo-app {
+    -fx-text-fill: white;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+.subtitulo-app { -fx-text-fill: #b9d6df; -fx-font-size: 13px; }
+
+/* ---------- Estructura ---------- */
+.lienzo, .lienzo > .viewport { -fx-background-color: -cl-lino; }
+.lienzo { -fx-background-insets: 0; -fx-padding: 0; }
+.contenedor { -fx-padding: 12px; -fx-hgap: 12px; -fx-vgap: 12px; }
+
+.panel {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 14px;
+    -fx-border-color: -cl-borde;
+    -fx-border-radius: 14px;
+    -fx-padding: 12px 16px 14px 16px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 50, 74, 0.08), 14, 0, 0, 3);
+}
+.titulo-panel {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -cl-tinta;
+}
+
+/* ---------- Campos ---------- */
+.text-field, .combo-box-base {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 8px;
+    -fx-background-insets: 0;
+    -fx-border-color: -cl-borde-campo;
+    -fx-border-radius: 8px;
+    -fx-min-height: 31px;
+}
+.text-field {
+    -fx-padding: 5px 10px;
+    -fx-text-fill: -cl-texto;
+    -fx-prompt-text-fill: #687c87;
+    -fx-highlight-fill: -cl-agua;
+}
+.text-field:hover, .combo-box-base:hover { -fx-border-color: -cl-agua; }
+.text-field:focused, .combo-box-base:focused {
+    -fx-border-color: -cl-agua;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 110, 124, 0.35), 5, 0.4, 0, 0);
+}
+.text-field:disabled, .combo-box-base:disabled {
+    -fx-background-color: #f1f4f5;
+    -fx-border-color: #cbd6db;
+    -fx-opacity: 0.7;
+}
+.combo-box-base > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -cl-texto;
+    -fx-padding: 4px 8px;
+}
+.combo-box-base > .arrow-button { -fx-background-color: transparent; }
+.combo-box-base > .arrow-button > .arrow { -fx-background-color: -cl-agua; }
+
+.combo-box-popup .list-view {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 8px;
+    -fx-border-color: -cl-borde;
+    -fx-border-radius: 8px;
+    -fx-padding: 4px;
+    -fx-effect: dropshadow(gaussian, rgba(20, 50, 74, 0.18), 12, 0, 0, 4);
+}
+.combo-box-popup .list-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6px;
+    -fx-text-fill: -cl-texto;
+    -fx-padding: 7px 10px;
+}
+.combo-box-popup .list-cell:filled:hover { -fx-background-color: -cl-espuma; }
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -cl-agua;
+    -fx-text-fill: white;
+}
+
+.check-box > .box {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 5px;
+    -fx-border-color: -cl-borde-campo;
+    -fx-border-radius: 5px;
+    -fx-padding: 4px;
+}
+.check-box:selected > .box { -fx-background-color: -cl-agua; -fx-border-color: -cl-agua; }
+.check-box:selected > .box > .mark { -fx-background-color: white; }
+.check-box:focused > .box {
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 110, 124, 0.6), 6, 0.5, 0, 0);
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: -cl-blanco;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-border-color: -cl-borde-campo;
+    -fx-border-radius: 8px;
+    -fx-text-fill: -cl-tinta;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 15px;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: -cl-lino; }
+.button:pressed { -fx-translate-y: 1px; }
+.button:disabled { -fx-opacity: 0.45; }
+
+.button.primario { -fx-background-color: -cl-agua; -fx-border-color: -cl-agua; -fx-text-fill: white; }
+.button.primario:hover { -fx-background-color: -cl-agua-oscura; -fx-border-color: -cl-agua-oscura; }
+
+.button.secundario { -fx-border-color: -cl-agua; -fx-text-fill: -cl-agua-oscura; }
+.button.secundario:hover { -fx-background-color: -cl-espuma; }
+
+.button.terciario { -fx-background-color: -cl-lino; -fx-border-color: -cl-lino; }
+.button.terciario:hover { -fx-background-color: #dde7eb; -fx-border-color: #dde7eb; }
+
+.button.avanzar { -fx-background-color: -cl-lavanda; -fx-border-color: -cl-lavanda; -fx-text-fill: white; }
+.button.avanzar:hover { -fx-background-color: -cl-lavanda-oscura; -fx-border-color: -cl-lavanda-oscura; }
+
+.button.peligro { -fx-border-color: #d9a3aa; -fx-text-fill: -cl-peligro; }
+.button.peligro:hover { -fx-background-color: -cl-peligro-suave; -fx-border-color: -cl-peligro; }
+
+.button:focused {
+    -fx-effect: dropshadow(three-pass-box, rgba(20, 50, 74, 0.55), 6, 0.45, 0, 0);
+}
+
+/* ---------- Tarjetas de servicio ---------- */
+.servicio > .title {
+    -fx-background-color: -cl-lino;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px 10px 0 0;
+    -fx-border-color: -cl-borde;
+    -fx-border-radius: 10px 10px 0 0;
+    -fx-padding: 6px 12px;
+}
+.servicio > .title > .text { -fx-fill: -cl-tinta; -fx-font-weight: bold; }
+.servicio > *.content {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 0 0 10px 10px;
+    -fx-border-color: -cl-borde;
+    -fx-border-width: 0 1px 1px 1px;
+    -fx-border-radius: 0 0 10px 10px;
+    -fx-padding: 8px 10px;
+}
+
+/* ---------- Tablas ---------- */
+.table-view {
+    -fx-background-color: -cl-blanco;
+    -fx-background-radius: 10px;
+    -fx-border-color: -cl-borde;
+    -fx-border-radius: 10px;
+    -fx-padding: 1px;
+    -fx-min-height: 150px;
+    -fx-pref-height: 260px;
+}
+.table-view:focused { -fx-border-color: -cl-agua; }
+.table-view .column-header-background {
+    -fx-background-color: -cl-espuma;
+    -fx-background-radius: 9px 9px 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: -cl-tinta;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 4px;
+}
+.table-row-cell {
+    -fx-background-color: -cl-blanco;
+    -fx-background-insets: 0;
+    -fx-cell-size: 36px;
+    -fx-border-color: transparent transparent #e6edf0 transparent;
+}
+.table-row-cell:empty { -fx-border-color: transparent; }
+.table-row-cell:filled:hover { -fx-background-color: #f0f8f9; }
+.table-row-cell:filled:selected {
+    -fx-background-color: -cl-agua, #d3ecee;
+    -fx-background-insets: 0, 0 0 0 4px;
+}
+.table-cell {
+    -fx-text-fill: -cl-texto;
+    -fx-alignment: center-left;
+    -fx-padding: 0 8px;
+    -fx-border-color: transparent;
+}
+.table-row-cell:selected .table-cell { -fx-text-fill: -cl-texto; }
+.table-cell.columna-numerica { -fx-alignment: center-right; -fx-font-weight: bold; }
+.table-view .column-header.columna-numerica .label { -fx-alignment: center-right; }
+.table-view .placeholder .label { -fx-text-fill: -cl-texto-suave; }
+
+/* ---------- Estado y etiqueta de la orden ---------- */
+.chip { -fx-font-weight: bold; -fx-text-fill: -cl-agua-oscura; }
+.etiqueta-prenda { -fx-font-weight: bold; -fx-text-fill: -cl-tinta; }
+
+/* ---------- Barra de estado ---------- */
+.barra-estado {
+    -fx-background-color: -cl-blanco;
+    -fx-border-color: -cl-borde transparent transparent transparent;
+    -fx-padding: 7px 22px;
+}
+.barra-estado .label { -fx-text-fill: -cl-tinta; -fx-font-weight: bold; }
+
+/* ---------- Barras de desplazamiento ---------- */
+.scroll-bar, .scroll-bar > .track, .corner { -fx-background-color: transparent; }
+.scroll-bar > .thumb { -fx-background-color: #b4c6ce; -fx-background-radius: 6px; -fx-background-insets: 2px; }
+.scroll-bar > .thumb:hover { -fx-background-color: -cl-borde-campo; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button { -fx-padding: 0; }
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
+.scroll-bar:vertical { -fx-pref-width: 11px; }
+
+/* ---------- Ajustes del panel de clientes ---------- */
+#panelClientes .button { -fx-padding: 8px 13px; }
+#panelClientes .table-cell { -fx-padding: 0 6px; }
+#panelClientes .table-view .column-header .label { -fx-padding: 0 2px; }
+
+/* Combos dentro de las tarjetas de servicio: más espacio para el texto */
+.servicio .combo-box-base > .list-cell { -fx-padding: 4px 0 4px 8px; }
+.servicio .combo-box-base > .arrow-button { -fx-padding: 0 7px 0 3px; }
+.servicio > .title > .arrow-button > .arrow { -fx-background-color: -cl-agua; }
